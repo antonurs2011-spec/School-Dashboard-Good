@@ -1,3 +1,6 @@
+// Reminder job: runs every 15 minutes, reads homeroom.json from your gist, and sends one summary
+// to ntfy for each reminder time that is due. A reminder is due from its time until 3 hours later,
+// so a late GitHub run still sends it. Each reminder is sent only once per day (tracked in ntfy).
 const { GIST_ID, GIST_TOKEN, NTFY_TOPIC } = process.env;
 if (!GIST_ID || !GIST_TOKEN || !NTFY_TOPIC) throw new Error("Missing GIST_ID, GIST_TOKEN or NTFY_TOPIC");
 
